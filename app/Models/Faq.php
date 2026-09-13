@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\FaqFactory;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Faq extends Model
+{
+    /** @use HasFactory<FaqFactory> */
+    use HasFactory, HasUuids;
+
+    protected $table = 'faqs';
+
+    protected $keyType = 'string';
+
+    public $incrementing = false;
+
+    protected $fillable = [
+        'category',
+        'question',
+        'answer',
+    ];
+}
