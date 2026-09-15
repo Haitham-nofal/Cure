@@ -1,0 +1,19 @@
+<?php
+
+use App\Http\Controllers\Api\BookingController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/user', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
+
+Route::middleware('auth:sanctum')->prefix('booking')->group(function(){
+    Route::get("/",[BookingController::class,'index']);
+    Route::get("/{booking}",[BookingController::class,'show']);
+    Route::post('/{booking}/feedback',[BookingController::class,"feedback"]);
+    Route::post('/{booking}/cancel',[BookingController::class,"cancel"]);
+    Route::post('/{booking}/again',[BookingController::class,"bookAgain"]);
+    Route::post('/{booking}/support',[BookingController::class,"support"]);
+    Route::put('/{booking}/reschedule',[BookingController::class,"reschedule"]);
+});
