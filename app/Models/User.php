@@ -132,10 +132,7 @@ class User extends Authenticatable
         return $this->hasMany(SearchHistory::class, 'patient_id');
     }
 
-    public function notifications(): HasMany
-    {
-        return $this->hasMany(Notification::class, 'user_id');
-    }
+  
 
     public function patientConversations(): HasMany
     {
