@@ -23,23 +23,26 @@ class Otp extends Model
         'code',
         'type',
         'expires_at',
+        'resend_available_at',
         'attempts_count',
-        'is_used',
+        'resend_count',
         'verified_at',
+        'token',
     ];
 
     protected function casts(): array
     {
         return [
             'expires_at' => 'datetime',
+            'resend_available_at' => 'datetime',
             'attempts_count' => 'integer',
-            'is_used' => 'boolean',
+            'resend_count' => 'integer',
             'verified_at' => 'datetime',
         ];
     }
-
+    
     public function isValid(): bool
     {
-        return ! $this->is_used && $this->expires_at->isFuture();
+        return is_null($this->verified_at) && $this->expires_at->isFuture();
     }
 }
