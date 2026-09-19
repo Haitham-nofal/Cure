@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\BookAgainRequest;
-use App\Http\Requests\BookRescheduleRequest;
-use App\Http\Requests\CancelBookingRequest;
-use App\Http\Requests\RateBookingRequest;
+use App\Http\Requests\Booking\BookAgainRequest;
+use App\Http\Requests\Booking\BookRescheduleRequest;
+use App\Http\Requests\Booking\CancelBookingRequest;
+use App\Http\Requests\Booking\RateBookingRequest;
 use App\Http\Resources\BookingAgainResource;
 use App\Http\Resources\BookingDetailsResource;
 use App\Http\Resources\BookingListRescource;

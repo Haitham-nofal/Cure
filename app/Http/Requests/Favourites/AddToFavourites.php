@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Favourites;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class CancelBookingRequest extends FormRequest
+class AddToFavourites extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -23,8 +23,7 @@ class CancelBookingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "cancel_reason"=>['nullable','string','max:500'],
-            
+            'doctor_id'=>['required','uuid','exists:doctors,id']
         ];
     }
 }

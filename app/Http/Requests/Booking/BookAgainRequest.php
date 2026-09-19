@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Booking;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class BookRescheduleRequest extends FormRequest
+class BookAgainRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -23,11 +23,7 @@ class BookRescheduleRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'slot_id' => [
-                'required',
-                'uuid',
-                'exists:availabilities,id',
-            ],
+            "slot_id"=>['required','uuid']
         ];
     }
 }

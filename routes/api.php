@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\BookingController;
+use App\Http\Controllers\FavouritesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -16,4 +17,11 @@ Route::middleware('auth:api')->prefix('booking')->group(function(){
     Route::post('/{booking}/again',[BookingController::class,"bookAgain"]);
     Route::post('/{booking}/support',[BookingController::class,"support"]);
     Route::put('/{booking}/reschedule',[BookingController::class,"reschedule"]);
+});
+
+Route::middleware('auth:api')->prefix('favourites')->group(function(){
+    Route::post('/',[FavouritesController::class,'add']);
+    Route::get('/',[FavouritesController::class,'index']);
+    Route::delete('/{favourit}',[FavouritesController::class,'delete']);
+
 });
