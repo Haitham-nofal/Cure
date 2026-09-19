@@ -8,7 +8,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::middleware('auth:sanctum')->prefix('booking')->group(function(){
+Route::middleware('auth:api')->prefix('booking')->group(function(){
     Route::get("/",[BookingController::class,'index']);
     Route::get("/{booking}",[BookingController::class,'show']);
     Route::post('/{booking}/feedback',[BookingController::class,"feedback"]);

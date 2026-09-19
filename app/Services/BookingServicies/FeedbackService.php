@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\BookingServicies;
 
 use App\Models\Booking;
 use Illuminate\Validation\ValidationException;
@@ -10,6 +10,7 @@ class FeedbackService
 
     public function createFeedback(Booking $booking, array $data)
     {
+
         if ($booking->status !== 'completed') {
             throw ValidationException::withMessages([
                 'booking' => 'Feedback can only be submitted for completed bookings.',
@@ -28,4 +29,5 @@ class FeedbackService
             'comment'=>$data['comment'] ?? null,
         ]);
     }
+    
 }

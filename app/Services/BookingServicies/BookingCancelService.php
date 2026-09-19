@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\BookingServicies;
 
 use App\Models\Availability;
 use Illuminate\Validation\ValidationException;
@@ -11,7 +11,6 @@ class BookingCancelService
 {
     public function cancel(Booking $booking, string $reason)
     {
-
        return DB::transaction(function () use ($booking, $reason) {
             $booking = Booking::query()->whereKey($booking->id)->lockForUpdate()->firstOrfail();
             if (! in_array($booking->status, ['pending', 'confirmed', 'rescheduled'],true)) {
@@ -25,7 +24,6 @@ class BookingCancelService
             ]);
             $slot->update(['is_booked'=>false]);
             return $booking->fresh();
-
         });
     }
 }

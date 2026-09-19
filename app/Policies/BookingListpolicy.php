@@ -35,10 +35,23 @@ class BookingListpolicy
     {
         return $user->id === $booking->patient_id;
     }
+  public function support(User $user, booking $booking): bool
+    {
+        return $user->id === $booking->patient_id;
+    }
   public function cancel(User $user, booking $booking): bool
     {
         return $user->id === $booking->patient_id;
     }
+  public function bookingAgain(User $user, booking $booking): bool
+    {
+        return $user->id === $booking->patient_id;
+    }
+  public function reschedule(User $user, booking $booking): bool
+    {
+        return $user->id === $booking->patient_id;
+    }
+
     /**
      * Determine whether the user can update the model.
      */

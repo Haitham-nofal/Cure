@@ -3,14 +3,19 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\BookAgainRequest;
+use App\Http\Requests\BookRescheduleRequest;
 use App\Http\Requests\CancelBookingRequest;
 use App\Http\Requests\RateBookingRequest;
+use App\Http\Resources\BookingAgainResource;
 use App\Http\Resources\BookingDetailsResource;
 use App\Http\Resources\BookingListRescource;
 use App\Http\Resources\BookingRateResource;
 use App\Models\Booking;
-use App\Services\BookingCancelService;
-use App\Services\FeedbackService;
+use App\Services\BookingServicies\BookingAgainService;
+use App\Services\BookingServicies\BookingCancelService;
+use App\Services\BookingServicies\BookingRescheduleService;
+use App\Services\BookingServicies\FeedbackService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
@@ -18,7 +23,7 @@ use Illuminate\Http\Request;
 
 class BookingController extends Controller
 {
-    public function __construct(protected FeedbackService $feedbackService, protected BookingCancelService $booking_cancel) {}
+    public function __construct(protected FeedbackService $feedbackService, protected BookingCancelService $booking_cancel,protected BookingAgainService $booking_again,protected BookingRescheduleService $booking_reschedule) {}
     use AuthorizesRequests;
     
     public function index(Request $request)
@@ -63,7 +68,28 @@ class BookingController extends Controller
 
         return response()->json(['message' => 'booking canceled successfully', 'data' => new BookingDetailsResource($booking)]);
     }
-    public function support(Request $request,Booking $booking){
+    // public function support(Request $request,Booking $booking){
+    //     $this->authorize('support',$booking);
+
         
+    // }
+    public function bookAgain(BookAgainRequest $request , Booking $booking){
+        $this->authorize('bookingAgain',$booking);
+        $data =$request->validated();
+        $newBooking=$this->booking_again->BookAgain($booking,$data['uuid']);
+        $newBooking->load('patient.user','doctor.specialist','slot','doctor.user');
+
+
+        return response()->json(['message'=>'booking created again successfully','data'=> new BookingAgainResource($newBooking)]);
+
+    }
+
+    public function reschedule(BookRescheduleRequest $request,Booking $booking){
+        $this->authorize('reschedule',$booking);
+        $newBooking=$this->booking_reschedule->rescheduleService($booking,$request->validated()['slot_id']);
+
+        return response()->json(['message'=>'booking rescheduled successfully','data'=> new BookingAgainResource($newBooking)]);
+
+
     }
 }
