@@ -13,10 +13,6 @@ use Illuminate\Support\Str;
 class UserFactory extends Factory
 {
 
-    /**
-     * The current password being used by the factory.
-     */
-
     protected $model = User::class;
 
     protected static ?string $password;
@@ -32,9 +28,6 @@ class UserFactory extends Factory
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
 
-            
-            'password' => static::$password ??= Hash::make('password'),
-
             'phone' => fake()->unique()->e164PhoneNumber(),
             'password_hash' => static::$password ??= Hash::make('password123'),
             'birth_date' => fake()->date('Y-m-d', '-20 years'),
@@ -49,6 +42,7 @@ class UserFactory extends Factory
     }
 
 
+
     /**
      * Indicate that the model's email address should be unverified.
      */
@@ -57,6 +51,7 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,]);
     }
+
 
     public function doctor(): static
     {
