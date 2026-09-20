@@ -6,6 +6,9 @@ use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\PaymentMethodController;
 use App\Http\Controllers\Api\PrivacyPolicyController;
 use App\Http\Controllers\Api\HomeController;
+use App\Http\Controllers\Api\Notification\NotificationController;
+use App\Http\Controllers\Api\Notification\NotificationStatusController;
+use App\Http\Controllers\Api\SearchApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -38,7 +41,7 @@ Route::prefix('/auth')->name('auth.')->group(function () {
 Route::delete('/user', [AccountController::class, 'destroy'])->middleware('auth:api')->name('account.delete');
 
 // Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1,login');
-})->middleware('auth:api');
+// })->middleware('auth:api');
 
 
 Route::get('payment-methods', [PaymentMethodController::class, 'index']);
@@ -52,3 +55,22 @@ Route::prefix('home')->group(function () {
     Route::get('doctors-top-rated', [HomeController::class, 'topRatedDoctors']);
     Route::get('reviews', [HomeController::class, 'reviews']);
 });
+// >>>>>>> 2c57f0c5e462aa7a552a3d4d94c4dc3f713096b6
+
+
+
+Route::get('/search', SearchApiController::class);
+Route::middleware('auth:api')->prefix('user')->group(function () {
+
+    // Get all notifications
+    Route::get('/notifications', [ NotificationController::class, 'index',]);
+
+    // Get unread notifications
+    Route::get('/unread-messages', [NotificationStatusController::class,'unread',]);
+
+    // Mark one notification as read
+    Route::patch('/read/{notificationId}/notification', [ NotificationStatusController::class, 'markAsRead', ]);
+
+    // Mark all notifications as read
+    Route::patch('/read-all', [NotificationStatusController::class,'markAllAsRead',]);
+})->middleware('auth:api');

@@ -71,7 +71,7 @@ class AuthController extends Controller
 
             return ['token' => $token, 'refresh_token' => $refresh_token];
         });
-
+        
         return $this->success([
             'token_type' => 'Bearer',
             'access_token' => $token,

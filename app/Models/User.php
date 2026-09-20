@@ -11,13 +11,15 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
+
+use Laravel\Scout\Searchable;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
 class User extends Authenticatable implements JWTSubject
 // use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasUuids, Notifiable, SoftDeletes;
+    use HasFactory, HasUuids, Notifiable, SoftDeletes,Searchable;
 
 
     /**
@@ -139,10 +141,7 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasMany(SearchHistory::class, 'patient_id');
     }
 
-    public function notifications(): HasMany
-    {
-        return $this->hasMany(Notification::class, 'user_id');
-    }
+  
 
     public function patientConversations(): HasMany
     {
@@ -174,6 +173,17 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasMany(ConversationSearchIndex::class, 'user_id');
     }
 
+public function toSearchableArray(): array
+{
+    return [
+        'id' => $this->id,
+        'name' => $this->name,
+        'email' => $this->email,
+        'role' => $this->role,
+    ];
+}
+
+
     public function refreshTokens(): HasMany
     {
         return $this->hasMany(RefreshToken::class);
@@ -187,13 +197,8 @@ class User extends Authenticatable implements JWTSubject
     public function scopeInactive(Builder $query): void
     {
         $query->where('is_active', false);
-    public function getJWTIdentifier()
-    {
-        return $this->getKey();
-    }
 
-    public function getJWTCustomClaims()
-    {
-        return [];
     }
-}
+ 
+
+    }

@@ -8,11 +8,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Laravel\Scout\Searchable;
 
 class Doctor extends Model
 {
     /** @use HasFactory<DoctorFactory> */
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids ,Searchable;
 
     protected $table = 'doctors';
 
@@ -67,6 +68,7 @@ class Doctor extends Model
         return $this->hasMany(Booking::class, 'doctor_id');
     }
 
+
     public function ratings(): HasMany
     {
         return $this->hasMany(Rating::class, 'doctor_id');
@@ -81,4 +83,19 @@ class Doctor extends Model
     {
         return $this->hasMany(Conversation::class, 'doctor_id');
     }
+
+    public function toSearchableArray(): array
+{
+    $this->loadMissing([
+        'user',
+        'specialist',
+    ]);
+
+    return [
+        'id' => $this->id,
+        'user_id' => $this->user_id,
+        'name' => $this->user?->name,
+        'specialist' => $this->specialist?->name,
+    ];
+}
 }

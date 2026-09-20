@@ -8,9 +8,8 @@
     "require": {
         "php": "^8.3",
         "laravel/framework": "^13.17",
-        "laravel/tinker": "^3.0",
-        "php-open-source-saver/jwt-auth": "^2.9"
-        "laravel/sanctum": "^4.3",
+        "laravel/sanctum": "^4.0",
+        "laravel/scout": "^11.7",
         "laravel/tinker": "^3.0",
         "tymon/jwt-auth": "^2.3"
     },
