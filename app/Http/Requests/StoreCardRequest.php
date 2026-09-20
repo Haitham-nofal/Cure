@@ -23,7 +23,7 @@ class StoreCardRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "patient_id" => "required|exists:users,id",
+            // "patient_id" => "required|exists:users,id", 
             "card_token" => "required|string",
             "brand" => "required|string|max:50",
             "last4" => "required|numeric|digits:4",

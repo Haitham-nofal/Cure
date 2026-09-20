@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\NearbyDoctorsRequest;
 use App\Http\Resources\DoctorResource;
 use App\Http\Resources\RatingResource;
 use App\Http\Resources\SpecialistsResource;
@@ -10,6 +11,7 @@ use App\Models\Rating;
 use App\Models\Specialist;
 use Illuminate\Http\Request;
 use App\Http\Traits\ApiResponse;
+
 use App\Models\Doctor;
 
 class HomeController extends Controller
@@ -22,8 +24,9 @@ class HomeController extends Controller
     return $this->successResponse(SpecialistsResource::collection($specialties), 'Specialties retrieved successfully');
     }
 
-    public function nearbyDoctors(Request $request)
+    public function nearbyDoctors(NearbyDoctorsRequest $request)
     {
+        $request->validated();
     $latitude = $request->input('latitude');
     $longitude = $request->input('longitude');
 
@@ -39,7 +42,7 @@ class HomeController extends Controller
             ->orderBy('distance', 'asc');
     } else {
 
-        $query->orderBy('rating_avg', 'asc');
+        $query->orderBy('rating_avg', 'desc');
     }
 
     $doctors = $query->take(10)->get();
@@ -61,6 +64,7 @@ class HomeController extends Controller
     public function reviews(Request $request)
     {
         $reviews=Rating::query()
+        ->with(['booking.patient:id,name,profile_image', 'doctor.user:id,name'])
         ->whereNotNull('comment')
         ->latest()
         ->take(10)
