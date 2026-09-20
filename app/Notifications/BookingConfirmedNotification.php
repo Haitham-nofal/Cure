@@ -35,4 +35,6 @@ class BookingConfirmedNotification extends Notification
             'booking_id' => $this->booking->id,
         ];
     }
+
+ 
 }

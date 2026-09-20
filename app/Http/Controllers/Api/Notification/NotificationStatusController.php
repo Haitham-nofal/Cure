@@ -11,9 +11,9 @@ class NotificationStatusController extends Controller
     /**
      * Get unread notifications.
      */
-    public function unread($userId): JsonResponse
+    public function unread(): JsonResponse
     {
-        $user = User::find($userId);
+         $user=auth('api')->user();
 
         if (!$user) {
             return response()->json([
@@ -34,11 +34,8 @@ class NotificationStatusController extends Controller
     /**
      * Mark one notification as read.
      */
-    public function markAsRead(
-        $userId,
-        $notificationId
-    ): JsonResponse {
-        $user = User::find($userId);
+    public function markAsRead($notificationId): JsonResponse {
+        $user=auth('api')->user();
 
         if (!$user) {
             return response()->json([
@@ -66,9 +63,9 @@ class NotificationStatusController extends Controller
     /**
      * Mark all notifications as read.
      */
-    public function markAllAsRead($userId): JsonResponse
+    public function markAllAsRead(): JsonResponse
     {
-        $user = User::find($userId);
+        $user=auth('api')->user();
 
         if (!$user) {
             return response()->json([
