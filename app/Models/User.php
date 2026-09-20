@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -12,7 +13,11 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Scout\Searchable;
 
-class User extends Authenticatable
+use Laravel\Scout\Searchable;
+use Tymon\JWTAuth\Contracts\JWTSubject;
+
+class User extends Authenticatable implements JWTSubject
+// use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasUuids, Notifiable, SoftDeletes,Searchable;
@@ -47,13 +52,14 @@ class User extends Authenticatable
         'name',
         'email',
         'phone',
-        'password_hash',
+        'password',
         'birth_date',
         'gender',
         'country',
         'language',
         'profile_image',
         'role',
+        'is_active',
     ];
 
     /**
@@ -62,26 +68,28 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $hidden = [
-        'password_hash',
+        'password',
         'remember_token',
     ];
 
     /**
-     * Get the password for the user (for Laravel Auth compatibility).
+     * Get the identifier that will be stored in the subject claim of the JWT.
+     *
+     * @return mixed
      */
-    public function getAuthPassword(): string
+    public function getJWTIdentifier()
     {
-        return (string) $this->password_hash;
+        return $this->getKey();
     }
 
     /**
-     * Mutator to allow setting password attribute transparently.
+     * Return a key value array, containing any custom claims to be added to the JWT.
+     *
+     * @return array
      */
-    public function setPasswordAttribute(?string $value): void
+    public function getJWTCustomClaims()
     {
-        if ($value !== null) {
-            $this->attributes['password_hash'] = bcrypt($value);
-        }
+        return [];
     }
 
     /**
@@ -94,6 +102,7 @@ class User extends Authenticatable
         return [
             'birth_date' => 'date',
             'deleted_at' => 'datetime',
+            'password' => 'hashed',
         ];
     }
 
@@ -132,10 +141,7 @@ class User extends Authenticatable
         return $this->hasMany(SearchHistory::class, 'patient_id');
     }
 
-    public function notifications(): HasMany
-    {
-        return $this->hasMany(Notification::class, 'user_id');
-    }
+  
 
     public function patientConversations(): HasMany
     {
@@ -176,3 +182,23 @@ public function toSearchableArray(): array
     ];
 }
 }
+
+
+    public function refreshTokens(): HasMany
+    {
+        return $this->hasMany(RefreshToken::class);
+    }
+
+    public function scopeActive(Builder $query): void
+    {
+        $query->where('is_active', true);
+    }
+
+    public function scopeInactive(Builder $query): void
+    {
+        $query->where('is_active', false);
+
+    }
+ 
+
+    }

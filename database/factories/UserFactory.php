@@ -27,7 +27,7 @@ class UserFactory extends Factory
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'phone' => fake()->unique()->e164PhoneNumber(),
-            'password_hash' => static::$password ??= Hash::make('password123'),
+            'password' => static::$password ??= Hash::make('password123'),
             'birth_date' => fake()->date('Y-m-d', '-20 years'),
             'gender' => fake()->randomElement(['male', 'female', 'other']),
             'country' => fake()->country(),

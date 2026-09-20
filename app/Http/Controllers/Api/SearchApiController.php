@@ -15,16 +15,15 @@ class SearchApiController extends Controller
     {
         $search = $request->string('search')->trim()->toString();
 
-        $doctorUsers = User::search($search)
-            ->where('role', 'doctor')
-            ->get();
 
-        $doctors = Doctor::query()
-            ->with([
-                'user',
-                'specialist',
-            ])
-            ->whereIn('user_id', $doctorUsers->pluck('id'))
+        $doctors = Doctor::search($search)
+            ->query(fn ($query) => $query
+                ->with([
+                    'user',
+                    'specialist',
+                ])
+            )
+
             ->paginate(10);
 
         return response()->json([
