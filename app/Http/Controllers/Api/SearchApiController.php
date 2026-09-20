@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Search\SearchRequest;
 use App\Http\Resources\Search\DoctorResource;
 use App\Models\Doctor;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 
 class SearchApiController extends Controller
@@ -14,6 +15,7 @@ class SearchApiController extends Controller
     {
         $search = $request->string('search')->trim()->toString();
 
+
         $doctors = Doctor::search($search)
             ->query(fn ($query) => $query
                 ->with([
@@ -21,6 +23,7 @@ class SearchApiController extends Controller
                     'specialist',
                 ])
             )
+
             ->paginate(10);
 
         return response()->json([

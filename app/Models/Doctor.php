@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Laravel\Scout\Searchable;
+use Laravel\Scout\Searchable; 
 
 class Doctor extends Model
 {
@@ -83,7 +83,7 @@ class Doctor extends Model
     {
         return $this->hasMany(Conversation::class, 'doctor_id');
     }
-
+ 
     public function toSearchableArray(): array
 {
     $this->loadMissing([
@@ -98,4 +98,5 @@ class Doctor extends Model
         'specialist' => $this->specialist?->name,
     ];
 }
+
 }

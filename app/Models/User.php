@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Scout\Searchable;
 
 use Laravel\Scout\Searchable;
 use Tymon\JWTAuth\Contracts\JWTSubject;
@@ -20,7 +21,6 @@ class User extends Authenticatable implements JWTSubject
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasUuids, Notifiable, SoftDeletes,Searchable;
-
 
     /**
      * The table associated with the model.
@@ -172,7 +172,6 @@ class User extends Authenticatable implements JWTSubject
     {
         return $this->hasMany(ConversationSearchIndex::class, 'user_id');
     }
-
 public function toSearchableArray(): array
 {
     return [
@@ -181,6 +180,7 @@ public function toSearchableArray(): array
         'email' => $this->email,
         'role' => $this->role,
     ];
+}
 }
 
 

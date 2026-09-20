@@ -34,6 +34,7 @@ class Specialist extends Model
     return [
         'id' => $this->id,
         'name' => $this->name,
+      
          
     ];
 }
