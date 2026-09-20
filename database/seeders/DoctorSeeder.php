@@ -81,7 +81,7 @@ class DoctorSeeder extends Seeder
                 [
                     'name' => $docData['name'],
                     'phone' => $docData['phone'],
-                    'password_hash' => $password,
+                    'password' => $password,
                     'birth_date' => '1980-04-12',
                     'gender' => 'male',
                     'country' => 'United States',

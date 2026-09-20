@@ -32,7 +32,7 @@ class AuthController extends Controller
             'name' => $validated['name'],
             'phone' => $validated['phone'],
             'email' => $validated['email'],
-            'password' => $validated['password'],
+            'password' => Hash::make($validated['password']),
         ]);
 
         if (! $this->otpService->send($user->phone, 'register')) {
@@ -42,43 +42,18 @@ class AuthController extends Controller
         return $this->success([], 'OTP sent successfully', 201);
     }
 
-    public function verify(VerifyOtpRequest $request)
+    public function verifyRegister(VerifyOtpRequest $request)
     {
         $validated = $request->validated();
 
         $user = User::where('phone', $validated['phone'])->firstOrFail();
 
-        if (! $this->otpService->verify($validated['phone'], $validated['type'], $validated['code'])) {
+        if (! $this->otpService->verify($validated['phone'], 'register', $validated['code']) || $validated['type'] !== 'register') {
             return $this->error([], 'Your OTP is not valid', 422);
         }
         $user->update(['is_active' => true]);
 
-        if ($validated['type'] === 'register') {
-
-            return $this->success([], 'Account verified successfully, please login.', 200);
-        }
-
-        ['token' => $token, 'refresh_token' => $refresh_token] = DB::transaction(function () use ($user) {
-
-            $refresh_token = RefreshToken::generateToken();
-
-            $user->refreshTokens()->create([
-                'token' => $refresh_token['hash'],
-                'expires_at' => now()->addDays(config('jwt.refresh_token_ttl_days')),
-            ]);
-
-            $token = auth('api')->login($user);
-
-            return ['token' => $token, 'refresh_token' => $refresh_token];
-        });
-
-        return $this->success([
-            'token_type' => 'Bearer',
-            'access_token' => $token,
-            'access_token_expires_at' => now()->addMinutes(config('jwt.ttl'))->toISOString(),
-            'raw_refresh_token' => $refresh_token['raw'],
-            'refresh_token_expires_at' => now()->addDays(config('jwt.refresh_token_ttl_days'))->toISOString(),
-        ], 'Logged in successfully.', 200);
+        return $this->success([], 'Account verified successfully, please login.', 200);
     }
 
     public function login(LoginRequest $request)
@@ -90,6 +65,41 @@ class AuthController extends Controller
         }
 
         return $this->success([], 'OTP sent successfully', 200);
+    }
+
+    public function verifyLogin(VerifyOtpRequest $request)
+    {
+        $validated = $request->validated();
+
+        $user = User::where('phone', $validated['phone'])->firstOrFail();
+
+        if (! $this->otpService->verify($validated['phone'], 'login', $validated['code']) || $validated['type'] !== 'login') {
+            return $this->error([], 'Your OTP is not valid', 422);
+        }
+
+        $user->update(['is_active' => true]);
+
+        $refresh_token = DB::transaction(function () use ($user) {
+
+            $refresh_token = RefreshToken::generateToken();
+
+            $user->refreshTokens()->create([
+                'token' => $refresh_token['hash'],
+                'expires_at' => now()->addDays(config('jwt.refresh_token_ttl_days')),
+            ]);
+
+            return $refresh_token;
+        });
+
+        $token = auth('api')->login($user);
+
+        return $this->success([
+            'token_type' => 'Bearer',
+            'access_token' => $token,
+            'access_token_expires_at' => now()->addMinutes(config('jwt.ttl'))->toISOString(),
+            'raw_refresh_token' => $refresh_token['raw'],
+            'refresh_token_expires_at' => now()->addDays(config('jwt.refresh_token_ttl_days'))->toISOString(),
+        ], 'Logged in successfully.', 200);
     }
 
     public function resend(ResendRequest $request)
