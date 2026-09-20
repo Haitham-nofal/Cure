@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -47,13 +48,14 @@ class User extends Authenticatable implements JWTSubject
         'name',
         'email',
         'phone',
-        'password_hash',
+        'password',
         'birth_date',
         'gender',
         'country',
         'language',
         'profile_image',
         'role',
+        'is_active',
     ];
 
     /**
@@ -62,7 +64,7 @@ class User extends Authenticatable implements JWTSubject
      * @var list<string>
      */
     protected $hidden = [
-        'password_hash',
+        'password',
         'remember_token',
     ];
 
@@ -87,24 +89,6 @@ class User extends Authenticatable implements JWTSubject
     }
 
     /**
-     * Get the password for the user (for Laravel Auth compatibility).
-     */
-    public function getAuthPassword(): string
-    {
-        return (string) $this->password_hash;
-    }
-
-    /**
-     * Mutator to allow setting password attribute transparently.
-     */
-    public function setPasswordAttribute(?string $value): void
-    {
-        if ($value !== null) {
-            $this->attributes['password_hash'] = bcrypt($value);
-        }
-    }
-
-    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -114,6 +98,7 @@ class User extends Authenticatable implements JWTSubject
         return [
             'birth_date' => 'date',
             'deleted_at' => 'datetime',
+            'password' => 'hashed',
         ];
     }
 
@@ -190,5 +175,15 @@ class User extends Authenticatable implements JWTSubject
     public function refreshTokens(): HasMany
     {
         return $this->hasMany(RefreshToken::class);
+    }
+
+    public function scopeActive(Builder $query): void
+    {
+        $query->where('is_active', true);
+    }
+
+    public function scopeInactive(Builder $query): void
+    {
+        $query->where('is_active', false);
     }
 }
