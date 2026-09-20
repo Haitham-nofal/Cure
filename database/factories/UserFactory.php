@@ -12,9 +12,6 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
     protected $model = User::class;
 
     protected static ?string $password;
@@ -29,9 +26,8 @@ class UserFactory extends Factory
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
-            'password' => static::$password ??= Hash::make('password'),
             'phone' => fake()->unique()->e164PhoneNumber(),
-            'password_hash' => static::$password ??= Hash::make('password123'),
+            'password' => static::$password ??= Hash::make('password123'),
             'birth_date' => fake()->date('Y-m-d', '-20 years'),
             'gender' => fake()->randomElement(['male', 'female', 'other']),
             'country' => fake()->country(),
