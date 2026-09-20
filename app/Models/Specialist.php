@@ -7,11 +7,12 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Laravel\Scout\Searchable;
 
 class Specialist extends Model
 {
     /** @use HasFactory<SpecialistFactory> */
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, Searchable;
 
     protected $table = 'specialists';
 
@@ -28,4 +29,13 @@ class Specialist extends Model
     {
         return $this->hasMany(Doctor::class, 'specialist_id');
     }
+    public function toSearchable(): array
+{
+    return [
+        'id' => $this->id,
+        'name' => $this->name,
+      
+         
+    ];
+}
 }
