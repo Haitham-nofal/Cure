@@ -14,9 +14,11 @@ use Illuminate\Notifications\Notifiable;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 
 class User extends Authenticatable implements JWTSubject
+// use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasUuids, Notifiable, SoftDeletes;
+
 
     /**
      * The table associated with the model.
@@ -185,5 +187,13 @@ class User extends Authenticatable implements JWTSubject
     public function scopeInactive(Builder $query): void
     {
         $query->where('is_active', false);
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims()
+    {
+        return [];
     }
 }
