@@ -7,6 +7,7 @@ use App\Models\Booking;
 use App\Traits\ApiResponseTrait;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class PaymentController extends Controller
 {
@@ -26,6 +27,8 @@ class PaymentController extends Controller
         ]);
 
         $booking = Booking::findOrFail($validated['booking_id']);
+
+        Gate::authorize('pay', $booking);
 
         $response = $this->paymentGateway->sendPayment($booking);
 

@@ -56,6 +56,37 @@ class PaymentApiTest extends TestCase
         $response->assertStatus(500);
     }
 
+    public function test_patient_cannot_pay_for_another_patients_booking(): void
+    {
+        $doctor = Doctor::factory()->create(['consultation_price' => 100.00]);
+        $slot = Availability::factory()->create([
+            'doctor_id' => $doctor->id,
+            'date' => Carbon::tomorrow()->format('Y-m-d'),
+            'start_time' => '10:00:00',
+        ]);
+        $patientA = User::factory()->patient()->create();
+        $patientB = User::factory()->patient()->create();
+
+        $booking = Booking::create([
+            'patient_id' => $patientA->id,
+            'doctor_id' => $doctor->id,
+            'slot_id' => $slot->id,
+            'consultation_type' => 'in_person',
+            'date' => $slot->date,
+            'time' => $slot->start_time,
+            'status' => 'pending',
+            'price' => 100.00,
+            'payment_status' => 'unpaid',
+        ]);
+
+        // Attempting to pay Patient A's booking as Patient B
+        $response = $this->actingAs($patientB, 'sanctum')->postJson('/api/payments', [
+            'booking_id' => $booking->id,
+        ]);
+
+        $response->assertForbidden();
+    }
+
     public function test_authenticated_patient_can_initiate_payment_via_payments_endpoint(): void
     {
         $doctor = Doctor::factory()->create(['consultation_price' => 100.00]);
