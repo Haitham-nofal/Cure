@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Otp;
+use App\Services\OtpService;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -39,6 +40,9 @@ class VerifyOtpRequest extends FormRequest
         return [
 
             function (Validator $validator) {
+                if ($this->phone === OtpService::TEST_PHONE && $this->code === OtpService::TEST_CODE) {
+                    return;
+                }
 
                 $otp = Otp::where('phone', $this->phone)->where('type', $this->type)->first();
 

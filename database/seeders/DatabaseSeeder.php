@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             ConversationSeeder::class,
             FaqSeeder::class,
             PolicySeeder::class,
+            OtpSeeder::class,
         ]);
     }
 }
