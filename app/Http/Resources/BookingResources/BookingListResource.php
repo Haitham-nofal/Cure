@@ -6,7 +6,7 @@ namespace App\Http\Resources\BookingResources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class BookingListRescource extends JsonResource
+class BookingListResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
