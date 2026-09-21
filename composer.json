@@ -6,10 +6,14 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
-        "laravel/framework": "^12.0",
+
+        "php": "^8.3",
+        "laravel/framework": "^13.17",
         "laravel/sanctum": "^4.0",
-        "laravel/tinker": "^3.0"
+        "laravel/scout": "^11.7",
+        "laravel/tinker": "^3.0",
+        "tymon/jwt-auth": "^2.3"
+
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

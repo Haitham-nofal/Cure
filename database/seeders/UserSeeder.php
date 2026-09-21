@@ -23,7 +23,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'System Admin',
                 'phone' => '+10000000000',
-                'password_hash' => $password,
+                'password' => $password,
                 'birth_date' => '1985-01-15',
                 'gender' => 'male',
                 'country' => 'United States',
@@ -39,7 +39,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Sarah Johnson',
                 'phone' => '+10000000001',
-                'password_hash' => $password,
+                'password' => $password,
                 'birth_date' => '1995-06-20',
                 'gender' => 'female',
                 'country' => 'United States',
