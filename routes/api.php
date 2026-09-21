@@ -1,11 +1,11 @@
 <?php
 
 use App\Http\Controllers\AccountController;
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Api\FaqController;
+use App\Http\Controllers\Api\HomeController;
 use App\Http\Controllers\Api\PaymentMethodController;
 use App\Http\Controllers\Api\PrivacyPolicyController;
-use App\Http\Controllers\Api\HomeController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Api\Notification\NotificationController;
 use App\Http\Controllers\Api\Notification\NotificationStatusController;
 use App\Http\Controllers\Api\SearchApiController;
@@ -13,29 +13,40 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/user', function (Request $request) {
-    return $request->user();
+  return $request->user();
 })->middleware('auth:sanctum');
 
 Route::prefix('/auth')->name('auth.')->group(function () {
-    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1,register')->name('register');
 
-    Route::post('/verify', [AuthController::class, 'verify'])->middleware('throttle:5,1,verify')->name('verify');
+  Route::middleware(['throttle:auth-otp'])->group(function () {
 
-    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1,login')->name('login');
+    Route::post('/register', [AuthController::class, 'register'])->name('register');
 
-    Route::post('/resend', [AuthController::class, 'resend'])->middleware('throttle:5,1,resend')->name('resend');
+    Route::post('/login', [AuthController::class, 'login'])->name('login');
 
-    Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:5,1,forgot-password')->name('forgot-password');
-
-    Route::post('/verify-reset-otp', [AuthController::class, 'verifyResetOtp'])->middleware('throttle:5,1,verify-reset-otp')->name('verify-reset-otp');
-
-    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:5,1,reset-password')->name('reset-password');
-
-    Route::post('/refresh', [AuthController::class, 'refresh'])->middleware('throttle:10,1,refresh')->name('refresh');
-
-    Route::post('/logout', [AuthController::class, 'logout'])->middleware(['auth:api', 'throttle:10,1,logout'])->name('logout');
+    Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])->name('forgot-password');
 
     Route::post('/delete-otp', [AuthController::class, 'requestDeletion'])->middleware('auth:api')->name('delete-otp');
+  });
+
+  Route::post('/resend', [AuthController::class, 'resend'])->middleware('throttle:auth-resend')->name('resend');
+
+  Route::middleware(['throttle:auth-verify'])->group(function () {
+
+    Route::post('/register/verify', [AuthController::class, 'verifyRegister'])->name('register-verify');
+
+    Route::post('/login/verify', [AuthController::class, 'verifyLogin'])->name('login-verify');
+
+    Route::post('/verify-reset-otp', [AuthController::class, 'verifyResetOtp'])->name('verify-reset-otp');
+  });
+
+  Route::post('/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:auth-reset-password')->name('reset-password');
+
+  Route::middleware(['throttle:auth-token'])->group(function () {
+    Route::post('/refresh', [AuthController::class, 'refresh'])->name('refresh');
+
+    Route::post('/logout', [AuthController::class, 'logout'])->middleware(['auth:api'])->name('logout');
+  });
 });
 
 Route::delete('/user', [AccountController::class, 'destroy'])->middleware('auth:api')->name('account.delete');
@@ -50,10 +61,10 @@ Route::get('faqs', [FaqController::class, 'index']);
 Route::get('privacy-policy', [PrivacyPolicyController::class, 'index']);
 
 Route::prefix('home')->group(function () {
-    Route::get('specialties', [HomeController::class, 'specialties']);
-    Route::get('doctors-nearby', [HomeController::class, 'nearbyDoctors']);
-    Route::get('doctors-top-rated', [HomeController::class, 'topRatedDoctors']);
-    Route::get('reviews', [HomeController::class, 'reviews']);
+  Route::get('specialties', [HomeController::class, 'specialties']);
+  Route::get('doctors-nearby', [HomeController::class, 'nearbyDoctors']);
+  Route::get('doctors-top-rated', [HomeController::class, 'topRatedDoctors']);
+  Route::get('reviews', [HomeController::class, 'reviews']);
 });
 // >>>>>>> 2c57f0c5e462aa7a552a3d4d94c4dc3f713096b6
 

@@ -13,11 +13,10 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Scout\Searchable;
 
-use Laravel\Scout\Searchable;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
 class User extends Authenticatable implements JWTSubject
-// use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
+    // use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasUuids, Notifiable, SoftDeletes,Searchable;
@@ -181,7 +180,7 @@ public function toSearchableArray(): array
         'role' => $this->role,
     ];
 }
-}
+
 
 
     public function refreshTokens(): HasMany
@@ -197,7 +196,6 @@ public function toSearchableArray(): array
     public function scopeInactive(Builder $query): void
     {
         $query->where('is_active', false);
-
     }
  
 
