@@ -14,14 +14,17 @@ class RatingResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        // return parent::toArray($request);
-        return[
-            "id" => $this->id,
-            "patient_id" => $this->patient_id,
-            "doctor_id" => $this->doctor_id,
-            "rating" => $this->rating,
-            "comment" => $this->comment,
-            "booking_id" => $this->booking_id,
+        return [
+            'id' => $this->id,
+            'rating' => $this->rating,
+            'comment' => $this->comment,
+            'created_at' => $this->created_at?->toISOString(),
+            'created_at_human' => $this->created_at?->diffForHumans(),
+            'patient' => [
+                'id' => $this->patient?->id,
+                'name' => $this->patient?->name,
+                'profile_image' => $this->patient?->profile_image,
+            ],
         ];
     }
 }

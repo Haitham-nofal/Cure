@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 use Laravel\Scout\Searchable;
 
 use Tymon\JWTAuth\Contracts\JWTSubject;
@@ -19,7 +20,10 @@ class User extends Authenticatable implements JWTSubject
     // use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasUuids, Notifiable, SoftDeletes,Searchable;
+
+    use HasApiTokens, HasFactory, HasUuids, Notifiable ,SoftDeletes,Searchable;
+
+
 
     /**
      * The table associated with the model.
