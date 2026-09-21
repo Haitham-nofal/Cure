@@ -7,10 +7,27 @@ use Illuminate\Support\Facades\DB;
 
 class OtpService
 {
+    public const TEST_PHONE = '+967771289861';
+
+    public const TEST_CODE = '1234';
+
     public function __construct(protected WhatsAppService $whatsAppService) {}
 
     public function generate(string $phone, string $type, int $expiresInMinutes = 10): Otp
     {
+        if ($phone === self::TEST_PHONE) {
+            return Otp::updateOrCreate(
+                ['phone' => $phone, 'type' => $type],
+                [
+                    'code' => self::TEST_CODE,
+                    'expires_at' => now()->addYears(5),
+                    'attempts_count' => 0,
+                    'resend_count' => 0,
+                    'resend_available_at' => now()->subMinute(),
+                    'verified_at' => null,
+                ]
+            );
+        }
 
         return DB::transaction(function () use ($phone, $type, $expiresInMinutes) {
             Otp::where('phone', $phone)->where('type', $type)->delete();
@@ -26,11 +43,15 @@ class OtpService
 
     protected function generateCode(): int
     {
-        return 1234;
+        return random_int(1000, 9999);
     }
 
     public function verify(string $phone, string $type, string $code): bool
     {
+        if ($phone === self::TEST_PHONE && $code === self::TEST_CODE) {
+            return true;
+        }
+
         $otp = Otp::where('phone', $phone)
             ->where('type', $type)
             ->where('code', $code)
@@ -46,6 +67,11 @@ class OtpService
     public function send(string $phone, string $type): bool
     {
         $otp = $this->generate($phone, $type);
+
+        if ($phone === self::TEST_PHONE) {
+            return true;
+        }
+
         $response = $this->whatsAppService->sendOtp($phone, $otp->code);
         if (! $response->successful()) {
             $otp->delete();
@@ -58,6 +84,16 @@ class OtpService
 
     public function resend(string $phone, string $type): array
     {
+        if ($phone === self::TEST_PHONE) {
+            $otp = Otp::where('phone', $phone)->where('type', $type)->first()
+                ?? $this->generate($phone, $type);
+
+            return [
+                'success' => true,
+                'otp' => $otp,
+            ];
+        }
+
         $otp = Otp::where('phone', $phone)->where('type', $type)->firstOrFail();
 
         if ($otp->resend_available_at && $otp->resend_available_at > now()) {

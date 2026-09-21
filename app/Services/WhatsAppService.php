@@ -26,7 +26,7 @@ class WhatsAppService
     public function sendOtp(string $phone, string|int $code): Response
     {
         return Http::withToken($this->token)
-            ->connectTimeout(3)
+            ->connectTimeout(5)
             ->timeout(5)
             ->post("{$this->baseUrl}/{$this->phoneNumberId}/messages", [
                 'messaging_product' => 'whatsapp',
