@@ -83,6 +83,10 @@ class Doctor extends Model
     {
         return $this->hasMany(Conversation::class, 'doctor_id');
     }
+    public function schedules(): HasMany
+{
+    return $this->hasMany(DoctorSchedule::class, 'doctor_id');
+}
  
     public function toSearchableArray(): array
 {

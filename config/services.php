@@ -35,6 +35,14 @@ return [
         ],
     ],
 
+    'stripe' => [
+        'base_url' => env('STRIPE_BASE_URL', 'https://api.stripe.com'),
+        'secret' => env('STRIPE_SECRET_KEY'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+        'currency' => strtolower(env('STRIPE_CURRENCY', 'usd')),
+        'success_url' => env('FRONTEND_PAYMENT_SUCCESS_URL', '/api/payment/callback'),
+        'cancel_url' => env('FRONTEND_PAYMENT_CANCEL_URL', '/api/payment/callback'),
+    ],
     'whatsapp' => [
         'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
         'access_token' => env('WHATSAPP_ACCESS_TOKEN'),

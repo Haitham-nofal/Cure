@@ -2,40 +2,39 @@
 
 namespace Database\Seeders;
 
-use App\Models\Availability;
 use App\Models\Doctor;
+use App\Models\DoctorSchedule;
+use App\Services\GenerateAvailabilitiesFromSchedule;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
 class AvailabilitySeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $doctors = Doctor::all();
+        $generator = app(GenerateAvailabilitiesFromSchedule::class);
+
+        $doctors = Doctor::query()->get();
 
         foreach ($doctors as $doctor) {
-            // Generate slots for the next 7 days
-            for ($day = 1; $day <= 5; $day++) {
-                $date = Carbon::now()->addDays($day)->format('Y-m-d');
-                $hours = [9, 10, 11, 14, 15, 16];
+            $startDate = Carbon::tomorrow()->startOfDay();
+            $repeatUntil = $startDate->copy()->addDays(30);
 
-                foreach ($hours as $hour) {
-                    Availability::firstOrCreate(
-                        [
-                            'doctor_id' => $doctor->id,
-                            'date' => $date,
-                            'start_time' => sprintf('%02d:00:00', $hour),
-                        ],
-                        [
-                            'end_time' => sprintf('%02d:45:00', $hour),
-                            'is_booked' => false,
-                        ]
-                    );
-                }
-            }
+            $schedule = DoctorSchedule::firstOrCreate(
+                [
+                    'doctor_id' => $doctor->id,
+                    'start_date' => $startDate->toDateString(),
+                    'start_time' => '09:00:00',
+                    'end_time' => '17:00:00',
+                    'repeat_type' => 'daily',
+                    'repeat_until' => $repeatUntil->toDateString(),
+                ],
+                [
+                    'is_active' => true,
+                ]
+            );
+
+            $generator->handle($schedule);
         }
     }
 }
