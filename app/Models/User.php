@@ -144,7 +144,7 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasMany(SearchHistory::class, 'patient_id');
     }
 
-  
+
 
     public function patientConversations(): HasMany
     {
@@ -201,6 +201,4 @@ public function toSearchableArray(): array
     {
         $query->where('is_active', false);
     }
- 
-
-    }
+}

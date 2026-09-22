@@ -9,7 +9,7 @@ use App\Http\Controllers\Api\BookingControllers\BookingSupportController;
 use App\Http\Controllers\Api\BookingControllers\BookinRescheduleController;
 use App\Http\Controllers\FavouritesController;
 
-use App\Http\Controllers\Api\BookingController;
+// use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\DoctorController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\AccountController;
@@ -45,8 +45,8 @@ Route::middleware('auth:api')->group(function () {
 
 Route::apiResource('favourites', FavouritesController::class)->middleware('auth:api')->only(['store', 'index', 'destroy']);
 
-  return $request->user();
-})->middleware('auth:sanctum');
+  // return $request->user();
+// })->middleware('auth:sanctum');
 
 Route::get('/doctor/{doctor}', [DoctorController::class, 'show'])
     ->name('api.doctor.show')
@@ -115,8 +115,8 @@ Route::prefix('home')->group(function () {
 
 
 
-
 Route::get('/search', SearchApiController::class);
+
 Route::middleware('auth:api')->prefix('user')->group(function () {
 
     // Get all notifications
