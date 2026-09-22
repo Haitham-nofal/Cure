@@ -10,6 +10,7 @@ class BookingConfirmedNotification extends Notification
 {
     use Queueable;
 
+
     public function __construct(
         public Booking $booking
     ) {

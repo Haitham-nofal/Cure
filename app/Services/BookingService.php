@@ -44,6 +44,7 @@ class BookingService
             $slot->update([
                 'is_booked' => true,
             ]);
+            
 
             return Booking::create([
                 'patient_id' => $patient->id,

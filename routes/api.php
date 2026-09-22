@@ -53,7 +53,7 @@ Route::get('/doctor/{doctor}', [DoctorController::class, 'show'])
     ->missing(function () {
         return response()->json(['message' => 'Doctor not found.'], 404);
     });
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware('auth:api')->group(function () {
     Route::post('/bookings', [BookingController::class, 'store'])->name('api.bookings.store');
     Route::post('/doctor/{doctor}/book', [BookingController::class, 'store'])->name('api.doctor.book');
     Route::post('/payments', [PaymentController::class, 'paymentProcess'])->name('api.payments.store');
