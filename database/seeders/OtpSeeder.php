@@ -37,30 +37,20 @@ class OtpSeeder extends Seeder
 
         Otp::where('phone', $phone)->delete();
 
-        $types = ['login', 'register', 'reset-password', 'delete-account'];
-        $countPerType = 50;
+        $types = ['login', 'register', 'reset-password', 'delete-account', 'google-register'];
 
-        $otps = [];
         foreach ($types as $type) {
-            for ($i = 0; $i < $countPerType; $i++) {
-                $otps[] = [
-                    'id' => (string) Str::uuid(),
-                    'phone' => $phone,
-                    'code' => $code,
-                    'type' => $type,
-                    'expires_at' => now()->addYears(5),
-                    'attempts_count' => 0,
-                    'resend_count' => 0,
-                    'resend_available_at' => now()->subMinute(),
-                    'verified_at' => null,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ];
-            }
-        }
-
-        foreach (array_chunk($otps, 100) as $chunk) {
-            Otp::insert($chunk);
+            Otp::create([
+                'id' => (string) Str::uuid(),
+                'phone' => $phone,
+                'code' => $code,
+                'type' => $type,
+                'expires_at' => now()->addYears(5),
+                'attempts_count' => 0,
+                'resend_count' => 0,
+                'resend_available_at' => now()->subMinute(),
+                'verified_at' => null,
+            ]);
         }
     }
 }
