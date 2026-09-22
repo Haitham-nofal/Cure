@@ -1,5 +1,14 @@
 <?php
 
+
+use App\Http\Controllers\Api\BookingControllers\BookAgainController;
+use App\Http\Controllers\Api\BookingControllers\BookingCancelationController;
+use App\Http\Controllers\Api\BookingControllers\BookingController;
+use App\Http\Controllers\Api\BookingControllers\BookingFeedBackController;
+use App\Http\Controllers\Api\BookingControllers\BookingSupportController;
+use App\Http\Controllers\Api\BookingControllers\BookinRescheduleController;
+use App\Http\Controllers\FavouritesController;
+
 use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\DoctorController;
 use App\Http\Controllers\PaymentController;
@@ -12,10 +21,30 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Api\Notification\NotificationController;
 use App\Http\Controllers\Api\Notification\NotificationStatusController;
 use App\Http\Controllers\Api\SearchApiController;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/user', function (Request $request) {
+
+    return $request->user();
+})->middleware('auth:sanctum');
+
+Route::middleware('auth:api')->group(function () {
+    Route::apiResource('booking', BookingController::class)->only(['index', 'show']);
+
+    Route::prefix('booking')->group(function () {
+        Route::post('/{booking}/feedback', [BookingFeedBackController::class, "feedback"]);
+        Route::post('/{booking}/cancel', [BookingCancelationController::class, "cancel"]);
+        Route::post('/{booking}/again', [BookAgainController::class, "bookAgain"]);
+        Route::post('/{booking}/support', [BookingSupportController::class, "support"]);
+        Route::put('/{booking}/reschedule', [BookinRescheduleController::class, "reschedule"]);
+    });
+});
+
+
+Route::apiResource('favourites', FavouritesController::class)->middleware('auth:api')->only(['store', 'index', 'destroy']);
+
   return $request->user();
 })->middleware('auth:sanctum');
 
@@ -83,7 +112,7 @@ Route::prefix('home')->group(function () {
   Route::get('doctors-top-rated', [HomeController::class, 'topRatedDoctors']);
   Route::get('reviews', [HomeController::class, 'reviews']);
 });
-// >>>>>>> 2c57f0c5e462aa7a552a3d4d94c4dc3f713096b6
+
 
 
 
