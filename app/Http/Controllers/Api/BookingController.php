@@ -20,19 +20,19 @@ class BookingController extends Controller
     /**
      * Store a newly created booking in storage.
      */
-    public function store(StoreBookingRequest $request): JsonResponse
-    {
-        $booking = $this->bookingService->createBooking(
-            patient: $request->user(),
-            doctorId: (string) $request->validated('doctor_id'),
-            slotId: (string) $request->validated('slot_id'),
-            consultationType: (string) $request->validated('consultation_type')
-        );
+    // public function store(StoreBookingRequest $request): JsonResponse
+    // {
+    //     $booking = $this->bookingService->createBooking(
+    //         patient: $request->user(),
+    //         doctorId: (string) $request->validated('doctor_id'),
+    //         slotId: (string) $request->validated('slot_id'),
+    //         consultationType: (string) $request->validated('consultation_type')
+    //     );
 
-        return $this->successResponse(
-            new BookingResource($booking->load(['doctor.user', 'doctor.specialist', 'slot'])),
-            'Appointment booked successfully.',
-            201
-        );
-    }
+    //     return $this->successResponse(
+    //         new BookingResource($booking->load(['doctor.user', 'doctor.specialist', 'slot'])),
+    //         'Appointment booked successfully.',
+    //         201
+    //     );
+    // }
 }
