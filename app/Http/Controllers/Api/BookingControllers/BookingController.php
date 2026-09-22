@@ -13,7 +13,13 @@ use Illuminate\Support\Facades\Auth;
 class BookingController extends Controller
 {
     
+<<<<<<< Updated upstream
     use AuthorizesRequests;
+=======
+    use AuthorizesRequests,ApiResponseTrait;
+    public function __construct(protected BookingService $bookingService)
+    {}
+>>>>>>> Stashed changes
     
     public function index(Request $request)
     {

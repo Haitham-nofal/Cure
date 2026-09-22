@@ -1,6 +1,10 @@
 <?php
 
+<<<<<<< HEAD
 namespace App\Http\Resources;
+=======
+namespace App\Http\Resources\Search;
+>>>>>>> 649c7ac (fix favorites and booking)
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
