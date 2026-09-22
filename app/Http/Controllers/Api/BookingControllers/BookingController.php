@@ -18,11 +18,13 @@ use Illuminate\Support\Facades\Auth;
 class BookingController extends Controller
 {
     
+
+    use AuthorizesRequests;
+
     use AuthorizesRequests,ApiResponseTrait;
     public function __construct(protected BookingService $bookingService)
-    {
-        throw new \Exception('Not implemented');
-    }
+    {}
+
     
     public function index(Request $request)
     {
@@ -65,12 +67,7 @@ class BookingController extends Controller
         );
     }
 
-  
-    // public function support(Request $request,Booking $booking){
-    //     $this->authorize('support',$booking);
 
-        
-    // }
   
 
  
