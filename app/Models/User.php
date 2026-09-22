@@ -12,14 +12,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Scout\Searchable;
-
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
 class User extends Authenticatable implements JWTSubject
-    // use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasUuids, Notifiable, SoftDeletes,Searchable;
+    use HasFactory, HasUuids, Notifiable, Searchable,SoftDeletes;
 
     /**
      * The table associated with the model.
@@ -50,6 +48,7 @@ class User extends Authenticatable implements JWTSubject
     protected $fillable = [
         'name',
         'email',
+        'google_id',
         'phone',
         'password',
         'birth_date',
@@ -140,8 +139,6 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasMany(SearchHistory::class, 'patient_id');
     }
 
-  
-
     public function patientConversations(): HasMany
     {
         return $this->hasMany(Conversation::class, 'patient_id');
@@ -171,17 +168,16 @@ class User extends Authenticatable implements JWTSubject
     {
         return $this->hasMany(ConversationSearchIndex::class, 'user_id');
     }
-public function toSearchableArray(): array
-{
-    return [
-        'id' => $this->id,
-        'name' => $this->name,
-        'email' => $this->email,
-        'role' => $this->role,
-    ];
-}
 
-
+    public function toSearchableArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'email' => $this->email,
+            'role' => $this->role,
+        ];
+    }
 
     public function refreshTokens(): HasMany
     {
@@ -197,6 +193,4 @@ public function toSearchableArray(): array
     {
         $query->where('is_active', false);
     }
- 
-
-    }
+}
