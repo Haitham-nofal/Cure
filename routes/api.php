@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Api\BookingController;
 
 use App\Http\Controllers\Api\BookingControllers\BookAgainController;
 use App\Http\Controllers\Api\BookingControllers\BookingCancelationController;
@@ -11,8 +13,6 @@ use App\Http\Controllers\FavouritesController;
 
 // use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\DoctorController;
-use App\Http\Controllers\PaymentController;
-use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\HomeController;
 use App\Http\Controllers\Api\Notification\NotificationController;
@@ -21,6 +21,7 @@ use App\Http\Controllers\Api\PaymentMethodController;
 use App\Http\Controllers\Api\PrivacyPolicyController;
 use App\Http\Controllers\Api\SearchApiController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\GoogleController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;

@@ -12,4 +12,6 @@ interface PaymentGatewayInterface
     public function callBack(Request $request);
 
     public function handleWebhook(Request $request): bool;
+
+    public function refundPayment(Booking $booking): bool;
 }
