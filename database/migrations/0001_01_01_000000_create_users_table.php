@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->string('name');
             $table->string('email')->unique();
-            $table->string('phone')->unique();
+            $table->string('phone')->nullable()->unique();
             $table->string('password_hash');
             $table->date('birth_date')->nullable();
             $table->string('gender')->nullable(); // male | female | other
