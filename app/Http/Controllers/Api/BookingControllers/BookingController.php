@@ -7,6 +7,7 @@ use App\Http\Requests\StoreBookingRequest;
 use App\Http\Resources\BookingResource;
 use App\Http\Resources\BookingResources\BookingDetailsResource;
 use App\Http\Resources\BookingResources\BookingListResource;
+use App\Jobs\SendBookingNotificationJob;
 use App\Models\Booking;
 use App\Services\BookingService;
 use App\Traits\ApiResponseTrait;
@@ -18,10 +19,13 @@ use Illuminate\Support\Facades\Auth;
 class BookingController extends Controller
 {
     
+
+    use AuthorizesRequests;
+
     use AuthorizesRequests,ApiResponseTrait;
     public function __construct(protected BookingService $bookingService)
     {
-        throw new \Exception('Not implemented');
+       
     }
     
     public function index(Request $request)
@@ -51,13 +55,22 @@ class BookingController extends Controller
   
         public function store(StoreBookingRequest $request): JsonResponse
     {
+       
         $booking = $this->bookingService->createBooking(
             patient: $request->user(),
             doctorId: (string) $request->validated('doctor_id'),
             slotId: (string) $request->validated('slot_id'),
             consultationType: (string) $request->validated('consultation_type')
         );
+ 
+$booking->update([
+    'status' => 'confirmed',
+]);
 
+SendBookingNotificationJob::dispatch(
+    $booking->id,
+    'confirmed'
+);
         return $this->successResponse(
             new BookingResource($booking->load(['doctor.user', 'doctor.specialist', 'slot'])),
             'Appointment booked successfully.',
@@ -65,12 +78,7 @@ class BookingController extends Controller
         );
     }
 
-  
-    // public function support(Request $request,Booking $booking){
-    //     $this->authorize('support',$booking);
 
-        
-    // }
   
 
  

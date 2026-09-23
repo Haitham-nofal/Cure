@@ -24,7 +24,7 @@ class ResendRequest extends FormRequest
     {
         return [
             'phone' => 'string|required',
-            'type' => 'required|string|in:register,login,reset-password',
+            'type' => 'required|string|in:register,login,reset-password,google-register,delete-account',
         ];
     }
 }

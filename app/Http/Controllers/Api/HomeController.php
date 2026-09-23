@@ -6,7 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\NearbyDoctorsRequest;
 use App\Http\Resources\DoctorResource;
 use App\Http\Resources\RatingResource;
+<<<<<<< HEAD
 use App\Http\Resources\SpecialistsResource;
+=======
+use App\Http\Resources\Search\SpecialistsResource;
+>>>>>>> 649c7ac (fix favorites and booking)
 use App\Models\Rating;
 use App\Models\Specialist;
 use Illuminate\Http\Request;

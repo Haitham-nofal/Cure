@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\DeleteAccountRequest;
 use App\Http\Requests\VerifyOtpRequest;
 use App\Services\OtpService;
 use Illuminate\Http\Request;
@@ -59,6 +60,17 @@ class AccountController extends Controller
         //
     }
 
+    public function requestDeletion(DeleteAccountRequest $request)
+    {
+        $validated = $request->validated();
+
+        if (! $this->otpService->send($validated['phone'], 'delete-account')) {
+            return $this->error([], 'Unable to send verification code. Please try again in a few moments.', 500);
+        }
+
+        return $this->success([], 'OTP sent successfully', 201);
+    }
+
     /**
      * Remove the specified resource from storage.
      */
@@ -72,7 +84,7 @@ class AccountController extends Controller
             return $this->error([], 'Unauthorized action.', 403);
         }
 
-        if (! $this->otpService->verify($validated['phone'], $validated['type'], $validated['code'])) {
+        if (! $this->otpService->verify($validated['phone'], 'delete-account', $validated['code'])) {
             return $this->error([], 'Your OTP is not valid', 422);
         }
 

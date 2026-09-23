@@ -1,7 +1,5 @@
 <?php
 
-use PHPOpenSourceSaver\JWTAuth\Providers\Auth\Illuminate;
-use PHPOpenSourceSaver\JWTAuth\Providers\JWT\Lcobucci;
 use Tymon\JWTAuth\Providers\Auth\Illuminate as AuthIlluminate;
 use Tymon\JWTAuth\Providers\JWT\Lcobucci as JWTLcobucci;
 use Tymon\JWTAuth\Providers\Storage\Illuminate as StorageIlluminate;
@@ -312,7 +310,7 @@ return [
         |
         */
 
-        'auth' =>  AuthIlluminate::class,
+        'auth' => AuthIlluminate::class,
 
         /*
         |--------------------------------------------------------------------------
@@ -323,6 +321,6 @@ return [
         |
         */
 
-        'storage' =>StorageIlluminate::class,
+        'storage' => StorageIlluminate::class,
     ],
 ];
