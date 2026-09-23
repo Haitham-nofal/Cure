@@ -16,8 +16,8 @@ class PaymentMethodController extends Controller
     //
     public function index(Request $request)
     {
-      
-       $patientId = auth()->id() ?? $request->input('patient_id', '01a0a146-efee-7241-a72a-860cee56546c');
+
+       $patientId = auth()->id() ?? $request->input('patient_id', '01a0ca44-0ef6-72de-baf6-8db645b3ac84');
 
         $paymentMethods = PaymentMethod::where('patient_id',$patientId)->get();
         return $this->successResponse(PaymentMethodResource::collection($paymentMethods), 'Payment methods retrieved successfully');
@@ -25,7 +25,7 @@ class PaymentMethodController extends Controller
 
     public function store(StoreCardRequest $request)
 {
-    $patientId = auth()->id() ?? $request->input('patient_id', '01a0a146-efee-7241-a72a-860cee56546c');
+    $patientId = auth()->id() ?? $request->input('patient_id', '01a0ca44-0ef6-72de-baf6-8db645b3ac84');
         $paymentMethod = DB::transaction(function () use ($request, $patientId) {
     $isFirst = PaymentMethod::where('patient_id', $patientId)->count() === 0;
 
