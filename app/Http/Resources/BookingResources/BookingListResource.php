@@ -16,6 +16,7 @@ class BookingListResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            "id"=>$this->id,
             "patient_id"=>$this->id,
             "time"=>$this->time,
             "date"=>$this->date,
