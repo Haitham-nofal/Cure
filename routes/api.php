@@ -1,8 +1,6 @@
 <?php
 
 use App\Http\Controllers\AccountController;
-use App\Http\Controllers\Api\BookingController;
-
 use App\Http\Controllers\Api\BookingControllers\BookAgainController;
 use App\Http\Controllers\Api\BookingControllers\BookingCancelationController;
 use App\Http\Controllers\Api\BookingControllers\BookingController;
@@ -11,7 +9,6 @@ use App\Http\Controllers\Api\BookingControllers\BookingSupportController;
 use App\Http\Controllers\Api\BookingControllers\BookinRescheduleController;
 use App\Http\Controllers\FavouritesController;
 
-// use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\DoctorController;
 use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\HomeController;
