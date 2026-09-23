@@ -1,8 +1,11 @@
 <?php
 
+use App\Console\Commands\SendBookingRemindersJob;
 use App\Exceptions\SlotAlreadyBookedException;
 use App\Exceptions\SlotInPastException;
 use App\Exceptions\SlotNotBelongToDoctorException;
+
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -34,4 +37,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (SlotInPastException $e, Request $request) {
             return response()->json(['message' => $e->getMessage()], 422);
         });
-    })->create();
+        
+    })->withSchedule(function (Schedule $schedule) {
+    $schedule->job(new SendBookingRemindersJob())
+        ->everyMinute();
+})->create();

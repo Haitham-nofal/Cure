@@ -46,5 +46,9 @@ class AppServiceProvider extends ServiceProvider
       RateLimiter::for('auth-reset-password', function (Request $request) {
         return Limit::perMinute(5)->by($request->input('phone') ?: $request->ip());
     });
+    
+    RateLimiter::for('google', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip());
+        });
   }
 }
