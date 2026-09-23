@@ -18,16 +18,11 @@ use Illuminate\Support\Facades\Auth;
 
 class BookingController extends Controller
 {
-    
 
-    use AuthorizesRequests;
 
-    use AuthorizesRequests,ApiResponseTrait;
-    public function __construct(protected BookingService $bookingService)
-    {
-       
-    }
-    
+    use AuthorizesRequests, ApiResponseTrait;
+    public function __construct(protected BookingService $bookingService) {}
+
     public function index(Request $request)
     {
         $booking_list = Booking::query()->where('patient_id', Auth::id())->with(["doctor.user", "doctor.specialist", "slot"])->latest("date")->paginate(10);
@@ -42,7 +37,7 @@ class BookingController extends Controller
 
         $this->authorize('view', $booking);
         $booking->load(['doctor.user', 'doctor.specialist', 'slot', 'doctor.availabilities' => function ($query) use ($booking) {
-            $query->whereDate('date' , $booking->date)->orderBy("start_time");
+            $query->whereDate('date', $booking->date)->orderBy("start_time");
         }]);
 
 
@@ -52,34 +47,29 @@ class BookingController extends Controller
         ], 200);
     }
 
-  
-        public function store(StoreBookingRequest $request): JsonResponse
+
+    public function store(StoreBookingRequest $request): JsonResponse
     {
-       
+
         $booking = $this->bookingService->createBooking(
             patient: $request->user(),
             doctorId: (string) $request->validated('doctor_id'),
             slotId: (string) $request->validated('slot_id'),
             consultationType: (string) $request->validated('consultation_type')
         );
- 
-$booking->update([
-    'status' => 'confirmed',
-]);
 
-SendBookingNotificationJob::dispatch(
-    $booking->id,
-    'confirmed'
-);
+        $booking->update([
+            'status' => 'confirmed',
+        ]);
+
+        SendBookingNotificationJob::dispatch(
+            $booking->id,
+            'confirmed'
+        );
         return $this->successResponse(
             new BookingResource($booking->load(['doctor.user', 'doctor.specialist', 'slot'])),
             'Appointment booked successfully.',
             201
         );
     }
-
-
-  
-
- 
 }
