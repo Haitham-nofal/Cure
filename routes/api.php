@@ -1,8 +1,6 @@
 <?php
 
 use App\Http\Controllers\AccountController;
-use App\Http\Controllers\Api\BookingController;
-
 use App\Http\Controllers\Api\BookingControllers\BookAgainController;
 use App\Http\Controllers\Api\BookingControllers\BookingCancelationController;
 use App\Http\Controllers\Api\BookingControllers\BookingController;
@@ -10,8 +8,6 @@ use App\Http\Controllers\Api\BookingControllers\BookingFeedBackController;
 use App\Http\Controllers\Api\BookingControllers\BookingSupportController;
 use App\Http\Controllers\Api\BookingControllers\BookinRescheduleController;
 use App\Http\Controllers\FavouritesController;
-
-// use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\DoctorController;
 use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\HomeController;
@@ -45,7 +41,7 @@ Route::middleware('auth:api')->group(function () {
 
 Route::apiResource('favourites', FavouritesController::class)->middleware('auth:api')->only(['store', 'index', 'destroy']);
 
-  // return $request->user();
+// return $request->user();
 // })->middleware('auth:sanctum');
 
 Route::get('/doctor/{doctor}', [DoctorController::class, 'show'])
@@ -71,7 +67,6 @@ Route::prefix('/auth')->name('auth.')->group(function () {
         Route::post('/login', [AuthController::class, 'login'])->name('login');
 
         Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])->name('forgot-password');
-
     });
 
     Route::post('/resend', [AuthController::class, 'resend'])->middleware('throttle:auth-resend')->name('resend');
@@ -100,7 +95,6 @@ Route::prefix('/auth')->name('auth.')->group(function () {
         Route::post('/complete-registration', [GoogleController::class, 'completeRegistraion'])->name('complete-registration');
 
         Route::post('/verify', [GoogleController::class, 'verify'])->name('verify');
-
     });
 });
 
