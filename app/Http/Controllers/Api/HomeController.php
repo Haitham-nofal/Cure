@@ -76,4 +76,5 @@ class HomeController extends Controller
 
         return $this->successResponse(RatingResource::collection($reviews), 'Reviews retrieved successfully');
     }
+    
 }
