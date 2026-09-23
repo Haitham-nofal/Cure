@@ -20,6 +20,27 @@ class VerifyOtpRequest extends FormRequest
     }
 
     /**
+     * Prepare the data for validation.
+     */
+    protected function prepareForValidation(): void
+    {
+        $routeTypeMap = [
+            'auth.google.verify' => 'google-register',
+            'auth.register-verify' => 'register',
+            'auth.login-verify' => 'login',
+            'auth.verify-reset-otp' => 'reset-password',
+            'account.delete' => 'delete-account',
+        ];
+
+        $routeName = $this->route()?->getName();
+        $type = $routeTypeMap[$routeName] ?? $this->input('type');
+
+        if ($type) {
+            $this->merge(['type' => $type]);
+        }
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
@@ -28,7 +49,7 @@ class VerifyOtpRequest extends FormRequest
     {
         return [
             'phone' => ['required', 'string', 'exists:users,phone'],
-            'type' => ['required', 'string', 'in:register,login,reset-password,delete-account'],
+            'type' => ['required', 'string', 'in:register,login,reset-password,delete-account,google-register'],
             'code' => ['required', Rule::exists('otps', 'code')->where(function ($query) {
                 $query->where('phone', $this->phone)->where('type', $this->type);
             })],

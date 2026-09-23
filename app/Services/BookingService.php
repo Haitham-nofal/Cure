@@ -55,6 +55,7 @@ class BookingService
             $slot->update([
                 'is_booked' => true,
             ]);
+            
 
             $existingBooking = Booking::where('slot_id', $slot->id)->first();
 

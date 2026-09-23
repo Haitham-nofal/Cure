@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
+
     protected $model = User::class;
 
     protected static ?string $password;
@@ -26,6 +27,7 @@ class UserFactory extends Factory
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
+
             'phone' => fake()->unique()->e164PhoneNumber(),
             'password' => static::$password ??= Hash::make('password123'),
             'birth_date' => fake()->date('Y-m-d', '-20 years'),
@@ -34,6 +36,7 @@ class UserFactory extends Factory
             'language' => 'en',
             'profile_image' => fake()->imageUrl(300, 300, 'people'),
             'role' => 'patient',
+
             'remember_token' => Str::random(10),
         ];
     }
@@ -65,6 +68,7 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'role' => 'admin',
+
         ]);
     }
 }

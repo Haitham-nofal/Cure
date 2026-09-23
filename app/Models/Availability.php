@@ -13,7 +13,7 @@ class Availability extends Model
 {
     /** @use HasFactory<AvailabilityFactory> */
     use HasFactory, HasUuids;
-
+// Available
     protected $table = 'availabilities';
 
     protected $keyType = 'string';
@@ -24,6 +24,8 @@ class Availability extends Model
         'doctor_id',
         'date',
         'start_time',
+        'schedule_id',
+        'is_booked',
         'end_time',
         'is_booked',
     ];
@@ -35,6 +37,10 @@ class Availability extends Model
             'is_booked' => 'boolean',
         ];
     }
+    public function schedule(): BelongsTo
+{
+    return $this->belongsTo(DoctorSchedule::class, 'schedule_id');
+}
 
     public function doctor(): BelongsTo
     {
