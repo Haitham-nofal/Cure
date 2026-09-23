@@ -49,7 +49,7 @@ class PaymentApiTest extends TestCase
             'payment_status' => 'paid',
         ]);
 
-        $response = $this->actingAs($patient, 'sanctum')->postJson('/api/payments', [
+        $response = $this->actingAs($patient, 'api')->postJson('/api/payments', [
             'booking_id' => $booking->id,
         ]);
 
@@ -80,7 +80,7 @@ class PaymentApiTest extends TestCase
         ]);
 
         // Attempting to pay Patient A's booking as Patient B
-        $response = $this->actingAs($patientB, 'sanctum')->postJson('/api/payments', [
+        $response = $this->actingAs($patientB, 'api')->postJson('/api/payments', [
             'booking_id' => $booking->id,
         ]);
 
@@ -109,7 +109,7 @@ class PaymentApiTest extends TestCase
             'payment_status' => 'unpaid',
         ]);
 
-        $response = $this->actingAs($patient, 'sanctum')->postJson('/api/payments', [
+        $response = $this->actingAs($patient, 'api')->postJson('/api/payments', [
             'booking_id' => $booking->id,
         ]);
 
@@ -175,7 +175,7 @@ class PaymentApiTest extends TestCase
         $response->assertOk()
             ->assertJson(['status' => 'success']);
 
-        $this->assertEquals('confirmed', $booking->fresh()->status);
+        $this->assertEquals('pending', $booking->fresh()->status->value);
         $this->assertEquals('paid', $booking->fresh()->payment_status);
         $this->assertEquals('success', $payment->fresh()->status);
     }
@@ -227,7 +227,7 @@ class PaymentApiTest extends TestCase
         ]);
 
         $response->assertStatus(400);
-        $this->assertEquals('pending', $booking->fresh()->status);
+        $this->assertEquals('pending', $booking->fresh()->status->value);
         $this->assertEquals('unpaid', $booking->fresh()->payment_status);
     }
 

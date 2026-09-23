@@ -29,7 +29,7 @@ class BookingApiTest extends TestCase
 
         $patient = User::factory()->patient()->create();
 
-        $response = $this->actingAs($patient, 'sanctum')->postJson('/api/bookings', [
+        $response = $this->actingAs($patient, 'api')->postJson('/api/bookings', [
             'doctor_id' => $doctor->id,
             'slot_id' => $slot->id,
             'consultation_type' => 'in_person',
@@ -93,7 +93,7 @@ class BookingApiTest extends TestCase
 
         $patient = User::factory()->patient()->create();
 
-        $response = $this->actingAs($patient, 'sanctum')->postJson('/api/doctor/'.$doctor->id.'/book', [
+        $response = $this->actingAs($patient, 'api')->postJson('/api/doctor/'.$doctor->id.'/book', [
             'slot_id' => $slot->id,
             'consultation_type' => 'video',
         ]);
@@ -129,7 +129,7 @@ class BookingApiTest extends TestCase
 
         $patient = User::factory()->patient()->create();
 
-        $response = $this->actingAs($patient, 'sanctum')->postJson('/api/bookings', [
+        $response = $this->actingAs($patient, 'api')->postJson('/api/bookings', [
             'doctor_id' => $doctor->id,
             'slot_id' => $slot->id,
         ]);
@@ -152,7 +152,7 @@ class BookingApiTest extends TestCase
 
         $patient = User::factory()->patient()->create();
 
-        $response = $this->actingAs($patient, 'sanctum')->postJson('/api/bookings', [
+        $response = $this->actingAs($patient, 'api')->postJson('/api/bookings', [
             'doctor_id' => $doctorB->id,
             'slot_id' => $slotA->id,
         ]);
@@ -167,7 +167,7 @@ class BookingApiTest extends TestCase
     {
         $patient = User::factory()->patient()->create();
 
-        $response = $this->actingAs($patient, 'sanctum')->postJson('/api/bookings', []);
+        $response = $this->actingAs($patient, 'api')->postJson('/api/bookings', []);
 
         $response->assertUnprocessable()
             ->assertJsonValidationErrors(['doctor_id', 'slot_id']);
@@ -185,7 +185,7 @@ class BookingApiTest extends TestCase
 
         $patient = User::factory()->patient()->create();
 
-        $response = $this->actingAs($patient, 'sanctum')->postJson('/api/bookings', [
+        $response = $this->actingAs($patient, 'api')->postJson('/api/bookings', [
             'doctor_id' => $doctor->id,
             'slot_id' => $slot->id,
         ]);

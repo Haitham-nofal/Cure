@@ -4,6 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Booking;
 use Illuminate\Bus\Queueable;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class BookingConfirmedNotification extends Notification
@@ -12,29 +13,32 @@ class BookingConfirmedNotification extends Notification
 
     public function __construct(
         public Booking $booking
-    ) {
-    }
+    ) {}
 
-    /**
-     * Get the notification delivery channels.
-     */
+    // 2. إضافة قناة الـ mail للـ Database
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', 'mail'];
     }
 
-    /**
-     * Get the array representation of the notification.
-     */
-    public function toArray(object $notifiable): array
+    // 3. إضافة رسالة الإيميل
+    public function toMail(object $notifiable): MailMessage
+    {
+        return (new MailMessage)
+            ->subject('Booking Confirmed')
+            ->greeting("Hello {$notifiable->name},")
+            ->line('Great news! Your booking appointment has been confirmed by the doctor.')
+            ->line("Appointment Date: {$this->booking->date->format('Y-m-d')} at {$this->booking->time}")
+            ->line('Thank you for choosing Cure.');
+    }
+
+    // 4. رسالة الـ Database
+    public function toDatabase(object $notifiable): array
     {
         return [
             'title' => 'تم تأكيد الحجز',
-            'message' => 'تم تأكيد حجزك بنجاح.',
-            'type' => 'booking_confirmed',
+            'message' => 'تم تأكيد حجزك بنجاح من قبل الطبيب.',
             'booking_id' => $this->booking->id,
         ];
     }
-
- 
 }

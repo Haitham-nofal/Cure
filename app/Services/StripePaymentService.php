@@ -179,7 +179,6 @@ class StripePaymentService extends BasePaymentService implements PaymentGatewayI
 
             // Update Booking model
             $booking->update([
-                'status' => 'confirmed',
                 'payment_status' => 'paid',
             ]);
 
@@ -264,6 +263,37 @@ class StripePaymentService extends BasePaymentService implements PaymentGatewayI
             if (hash_equals($expectedSignature, $sig)) {
                 return true;
             }
+        }
+
+        return false;
+    }
+
+    public function refundPayment(Booking $booking): bool
+    {
+        $payment = Payment::where('booking_id', $booking->id)
+            ->where('status', 'success')
+            ->first();
+
+        if (! $payment || ! $payment->gateway_payment_id) {
+            return false;
+        }
+
+        $response = $this->buildRequest('POST', '/v1/refunds', [
+            'payment_intent' => $payment->gateway_payment_id,
+        ], 'form_params');
+
+        $responseData = $response->getData(true);
+
+        if ($responseData['success'] ?? false) {
+            $payment->update([
+                'status' => 'refunded',
+            ]);
+
+            $booking->update([
+                'payment_status' => 'refunded',
+            ]);
+
+            return true;
         }
 
         return false;

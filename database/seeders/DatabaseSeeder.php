@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
             FaqSeeder::class,
             PolicySeeder::class,
             OtpSeeder::class,
+            DoctorWithBookingsSeeder::class,
         ]);
     }
 }
