@@ -13,6 +13,7 @@ use App\Models\Doctor;
 use App\Models\User;
 use App\Notifications\BookingRejectedNotification;
 use Carbon\Carbon;
+use App\Notifications\NewBookingNotification;
 use Illuminate\Support\Facades\DB;
 
 class BookingService
@@ -21,13 +22,14 @@ class BookingService
         protected PaymentGatewayInterface $paymentGateway // <--- حقن الـ Gateway
     ) {}
 
-    public function createBooking(
+public function createBooking(
         User $patient,
         string $doctorId,
         string $slotId,
         string $consultationType = 'in_person'
     ): Booking {
-        return DB::transaction(function () use ($patient, $doctorId, $slotId, $consultationType): Booking {
+        // 1. لازم نحفظ الناتج هنا في متغير $booking
+        $booking = DB::transaction(function () use ($patient, $doctorId, $slotId, $consultationType): Booking {
             $doctor = Doctor::findOrFail($doctorId);
 
             $slot = Availability::where('id', $slotId)
@@ -55,7 +57,6 @@ class BookingService
             $slot->update([
                 'is_booked' => true,
             ]);
-            
 
             $existingBooking = Booking::where('slot_id', $slot->id)->first();
 
@@ -87,7 +88,15 @@ class BookingService
                 'price' => $doctor->consultation_price,
                 'payment_status' => 'unpaid',
             ]);
-        });
+        }); // <--- قفلة الترانزكشن هنا
+
+        // 2. دلوقتي $booking بقى معرّف وموجود، نقدر نبعت الإشعار بأمان تام
+        if ($booking->doctor && $booking->doctor->user) {
+            $booking->doctor->user->notify(new NewBookingNotification($booking));
+        }
+
+        // 3. نرجع الحجز في النهاية
+        return $booking;
     }
 
     public function reject(Booking $booking): void

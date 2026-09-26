@@ -56,4 +56,17 @@ class BookingResource extends Resource
             'view' => ViewBooking::route('/{record}'),
         ];
     }
+ public static function getNavigationBadge(): ?string
+    {
+        $doctor = auth()->user()->doctor;
+
+        if (!$doctor) {
+            return '0';
+        }
+
+      
+        return static::getModel()::where('doctor_id', $doctor->id)
+            ->where('status', 'pending')
+            ->count();
+    }
 }
