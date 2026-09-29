@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Api\BookingControllers\BookAgainController;
 use App\Http\Controllers\Api\BookingControllers\BookingCancelationController;
+use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\BookingControllers\BookingController;
 use App\Http\Controllers\Api\BookingControllers\BookingFeedBackController;
 use App\Http\Controllers\Api\BookingControllers\BookingSupportController;
@@ -135,3 +136,11 @@ Route::middleware('auth:api')->prefix('user')->group(function () {
     // Mark all notifications as read
     Route::patch('/read-all', [NotificationStatusController::class, 'markAllAsRead']);
 })->middleware('auth:api');
+
+Route::middleware('auth:api')->group(function () {
+
+Route::get('/conversations/{conversation}/messages', [ChatController::class, 'fetchMessages']);
+    Route::post('/conversations/{conversation}/messages', [ChatController::class, 'sendMessage']);
+    Route::delete('/messages/{message}', [ChatController::class, 'deleteMessage']);
+Route::get('/conversations', [ChatController::class, 'fetchConversations']);
+}
